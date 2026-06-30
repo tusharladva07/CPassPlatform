@@ -1,0 +1,236 @@
+<form
+    [formGroup]="form"
+    (ngSubmit)="submit()">
+
+    <div class="row">
+
+        <!-- First Name -->
+
+        <div class="col-md-6 mb-3">
+
+            <label class="form-label">
+                First Name
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                formControlName="firstName">
+
+            <div
+                class="text-danger mt-1"
+                *ngIf="
+                    form.controls.firstName.touched &&
+                    form.controls.firstName.errors?.['required']
+                ">
+
+                First name is required.
+
+            </div>
+
+        </div>
+
+
+        <!-- Last Name -->
+
+        <div class="col-md-6 mb-3">
+
+            <label class="form-label">
+                Last Name
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                formControlName="lastName">
+
+            <div
+                class="text-danger mt-1"
+                *ngIf="
+                    form.controls.lastName.touched &&
+                    form.controls.lastName.errors?.['required']
+                ">
+
+                Last name is required.
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Email -->
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Email
+        </label>
+
+        <input
+            type="email"
+            class="form-control"
+            formControlName="email">
+
+        <div
+            class="text-danger mt-1"
+            *ngIf="
+                form.controls.email.touched &&
+                form.controls.email.errors?.['required']
+            ">
+
+            Email is required.
+
+        </div>
+
+        <div
+            class="text-danger mt-1"
+            *ngIf="
+                form.controls.email.errors?.['email']
+            ">
+
+            Invalid email address.
+
+        </div>
+
+        <div
+            class="text-danger mt-1"
+            *ngIf="
+                form.controls.email.errors?.['duplicate']
+            ">
+
+            {{ serverError }}
+
+        </div>
+
+    </div>
+
+
+    <!-- Password -->
+
+    <div
+        class="mb-3"
+        *ngIf="!user">
+
+        <label class="form-label">
+            Password
+        </label>
+
+        <input
+            type="password"
+            class="form-control"
+            formControlName="password">
+
+        <div
+            class="text-danger mt-1"
+            *ngIf="
+                form.controls.password.touched &&
+                form.controls.password.errors?.['required']
+            ">
+
+            Password is required.
+
+        </div>
+
+        <div
+            class="text-danger mt-1"
+            *ngIf="
+                form.controls.password.errors?.['minlength']
+            ">
+
+            Password must be at least 8 characters.
+
+        </div>
+
+    </div>
+
+
+    <!-- Roles -->
+
+    <div class="mb-4">
+
+        <label class="form-label">
+            Roles
+        </label>
+
+        <div
+            class="row">
+
+            <div
+                class="col-md-4"
+                *ngFor="let role of roles">
+
+                <div class="form-check">
+
+                    <input
+                        type="checkbox"
+                        class="form-check-input"
+
+                        [checked]="
+                            form.controls.roleIds.value
+                                .includes(role.id)
+                        "
+
+                        [disabled]="isViewMode"
+
+                        (change)="
+                            onRoleChanged(
+                                $event,
+                                role.id
+                            )
+                        ">
+
+                    <label
+                        class="form-check-label">
+
+                        {{ role.name }}
+
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div
+            class="text-danger mt-2"
+            *ngIf="
+                form.controls.roleIds.touched &&
+                form.controls.roleIds.errors?.['noRoles']
+            ">
+
+            Please select at least one role.
+
+        </div>
+
+    </div>
+
+
+    <!-- Actions -->
+
+    <div
+        class="d-flex gap-2"
+        *ngIf="!isViewMode">
+
+        <button
+            type="submit"
+            class="btn btn-primary">
+
+            {{ user ? 'Update User' : 'Create User' }}
+
+        </button>
+
+        <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="resetForm()">
+
+            Reset
+
+        </button>
+
+    </div>
+
+</form>

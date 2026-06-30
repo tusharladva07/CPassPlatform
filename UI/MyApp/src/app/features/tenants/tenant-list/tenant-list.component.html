@@ -1,0 +1,132 @@
+<div class="container-fluid">
+
+<div class="d-flex justify-content-between mb-4 mt-4">
+
+    <div class="d-flex align-items-center">
+
+        <button
+            class="btn btn-outline-secondary me-3"
+            (click)="goBack()">
+            ← Back
+        </button>
+
+        <h2 class="mb-0">
+            Tenants
+        </h2>
+
+    </div>
+
+    <button
+        class="btn btn-primary"
+        (click)="openCreateModal()">
+
+        <i class="bi bi-plus-circle me-2"></i>
+
+        Create Tenant
+
+    </button>
+
+</div>
+
+
+<table class="table table-bordered table-hover">
+
+    <thead>
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Domain</th>
+
+            <th>Status</th>
+
+            <th>Created</th>
+
+            <th width="220">
+                Actions
+            </th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <tr
+            *ngFor="let tenant of tenants">
+
+            <td>
+                {{ tenant.name }}
+            </td>
+
+            <td>
+                {{ tenant.domain }}
+            </td>
+
+            <td>
+
+                <span
+                    class="badge"
+                    [ngClass]="
+                        tenant.isActive
+                        ? 'bg-success'
+                        : 'bg-danger'
+                    ">
+
+                    {{ tenant.isActive
+                        ? 'Active'
+                        : 'Inactive' }}
+
+                </span>
+
+            </td>
+
+            <td>
+                {{ tenant.createdAt
+                    | date:'dd/MM/yyyy' }}
+            </td>
+
+            <td>
+
+                <button
+                    class="btn btn-sm btn-info me-2"
+                    (click)="openViewModal(tenant)">
+
+                    View
+
+                </button>
+
+                <button
+                    class="btn btn-sm btn-warning me-2"
+                    (click)="openEditModal(tenant)">
+
+                    Edit
+
+                </button>
+
+                <button
+                    class="btn btn-sm btn-danger"
+                    [disabled]="!tenant.isActive"
+                    (click)="disableTenant(tenant.id)">
+
+                    Disable
+
+                </button>
+
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+</div>
+<app-tenant-form
+    *ngIf="showModal"
+    [tenant]="selectedTenant"
+    [isEditMode]="isEditMode"
+    [isViewMode]="isViewMode"
+    (close)="closeModal()">
+
+</app-tenant-form>

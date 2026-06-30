@@ -1,0 +1,177 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <!-- Name -->
+
+  <div class="mb-3">
+    <label class="form-label">
+      Name <span class="text-danger">*</span>
+    </label>
+
+
+<input
+  type="text"
+  class="form-control"
+  formControlName="name"
+  placeholder="Enter application name" />
+
+<div
+  class="text-danger mt-1"
+  *ngIf="
+    form.controls.name.touched &&
+    form.controls.name.errors?.['required']
+  ">
+  Name is required.
+</div>
+
+<div
+  class="text-danger mt-1"
+  *ngIf="
+    form.controls.name.touched &&
+    form.controls.name.errors?.['maxlength']
+  ">
+  Maximum 100 characters allowed.
+</div>
+
+<div
+  class="text-danger mt-1"
+  *ngIf="
+    form.controls.name.errors?.['duplicate']
+  ">
+  {{ serverError }}
+</div>
+
+
+  </div>
+
+  <!-- Description -->
+
+  <div class="mb-3">
+    <label class="form-label">
+      Description
+    </label>
+
+
+<textarea
+  rows="3"
+  class="form-control"
+  formControlName="description"
+  placeholder="Enter description">
+</textarea>
+
+
+  </div>
+
+  <!-- Scopes -->
+
+  <div class="mb-3">
+
+
+<label class="form-label">
+  Scopes <span class="text-danger">*</span>
+</label>
+
+<div
+  class="form-check"
+  *ngFor="let scope of scopes">
+
+  <input
+    type="checkbox"
+    class="form-check-input" [disabled]="isViewMode"
+    [checked]="form.controls.scopes.value.includes(scope.value)"
+    (change)="onScopeChanged($event, scope.value)"
+    [id]="scope.value" />
+
+  <label
+    class="form-check-label"
+    [for]="scope.value">
+
+    {{ scope.label }}
+
+  </label>
+
+</div>
+
+<div
+  class="text-danger mt-2"
+  *ngIf="
+    form.controls.scopes.touched &&
+    form.controls.scopes.errors?.['noScopesSelected']
+  ">
+
+  Please select at least one scope.
+
+</div>
+
+<div class="mb-3">
+
+    <label>Email Provider</label>
+
+    <select
+        class="form-select"
+        formControlName="emailProviderId">
+
+        <option [ngValue]="null">
+            Select
+        </option>
+
+        <option
+            *ngFor="let item of emailProviders"
+            [value]="item.id">
+
+            {{ item.name }}
+
+        </option>
+
+    </select>
+
+</div>
+<div class="mb-3">
+
+    <label>SMS Provider</label>
+
+    <select
+        class="form-select"
+        formControlName="smsProviderId">
+
+        <option [ngValue]="null">
+            Select
+        </option>
+
+        <option
+            *ngFor="let item of smsProviders"
+            [value]="item.id">
+
+            {{ item.name }}
+
+        </option>
+
+    </select>
+
+</div>
+  </div>
+
+
+  <div class="d-flex gap-2 justify-content-end"  *ngIf="!isViewMode">
+
+
+<button
+  type="button"
+  class="btn btn-secondary"
+  (click)="resetForm()">
+
+  Reset
+
+</button>
+
+<button
+  type="submit"
+  class="btn btn-primary">
+
+  {{ application ? 'Update' : 'Create' }}
+
+</button>
+
+
+  </div>
+
+</form>

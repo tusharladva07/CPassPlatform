@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../TenantPaaSSystem.Application/TenantPaaSSystem.Application.csproj" />
+  <Project Path="../TenantPaaSSystem.Domain/TenantPaaSSystem.Domain.csproj" />
+  <Project Path="../TenantPaaSSystem.Infrastructure/TenantPaaSSystem.Infrastructure.csproj" />
+  <Project Path="TenantPaasSSystem.Api.csproj" />
+</Solution>

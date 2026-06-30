@@ -1,0 +1,207 @@
+<div class="modal fade show d-block">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    {{
+                    isViewMode
+                    ? 'View Provider'
+                    : isEditMode
+                    ? 'Edit Provider'
+                    : 'Create Provider'
+                    }}
+
+                </h5>
+
+                <button
+                    class="btn-close"
+                    (click)="close.emit()">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form [formGroup]="form">
+
+                    <!-- Name -->
+
+                    <div class="mb-3">
+
+                        <label>
+                            Name
+                        </label>
+
+                        <input
+                            class="form-control"
+                            formControlName="name"
+                            [class.is-invalid]="
+                                isInvalid('name')
+                            ">
+
+                        <div
+                            class="invalid-feedback">
+
+                            Name is required.
+
+                        </div>
+
+                    </div>
+
+                    <!-- Type -->
+
+                    <div class="mb-3">
+
+                        <label>
+                            Type
+                        </label>
+
+                        <select
+                            class="form-select"
+                            formControlName="type">
+
+                            <option value="">
+                                Select Type
+                            </option>
+
+                            <option
+                                *ngFor="
+                                    let type of providerTypes
+                                "
+                                [value]="type">
+
+                                {{ type }}
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Settings -->
+
+                    <div
+                        class="d-flex
+                               justify-content-between
+                               mb-2">
+
+                        <h6>
+                            Settings
+                        </h6>
+
+                        <button
+                            *ngIf="!isViewMode"
+                            type="button"
+                            class="btn btn-sm btn-primary"
+                            (click)="addSetting()">
+
+                            Add Setting
+
+                        </button>
+
+                    </div>
+
+                    <div
+                        formArrayName="settings">
+
+                        <div
+                            *ngFor="
+                                let item of settings.controls;
+                                let i = index
+                            "
+                            [formGroupName]="i"
+                            class="row mb-2">
+
+                            <div class="col-md-4">
+
+                                <input
+                                    class="form-control"
+                                    placeholder="Key"
+                                    formControlName="key">
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <input
+                                    class="form-control"
+                                    placeholder="Value"
+                                    formControlName="value">
+
+                            </div>
+
+                            <div class="col-md-2">
+
+                                <div class="form-check mt-2">
+
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        formControlName="isSecret">
+
+                                    <label
+                                        class="form-check-label">
+
+                                        Secret
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-2">
+
+                                <button
+                                    *ngIf="!isViewMode"
+                                    class="btn btn-danger"
+                                    type="button"
+                                    (click)="removeSetting(i)">
+
+                                    Remove
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-secondary"
+                    (click)="close.emit()">
+
+                    Close
+
+                </button>
+
+                <button
+                    *ngIf="!isViewMode"
+                    class="btn btn-primary"
+                    (click)="save()">
+
+                    Save
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal-backdrop fade show"></div>

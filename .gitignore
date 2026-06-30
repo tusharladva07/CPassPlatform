@@ -1,0 +1,48 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+
+# Build folders
+bin/
+obj/
+
+# Node
+node_modules/
+dist/
+
+# Angular
+.angular/
+coverage/
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.local
+
+# App settings with secrets
+appsettings.Development.json
+appsettings.Production.json
+
+# Rider
+.idea/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Packages
+packages/
+
+# EF
+*.dbmdl
+
+# Publish
+publish/
+
+# Temporary files
+*.tmp
+*.temp

@@ -1,0 +1,124 @@
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between mb-4 mt-4">
+
+    <div class="d-flex align-items-center">
+
+        <button
+            class="btn btn-outline-secondary me-3"
+            (click)="goBack()">
+            ← Back
+        </button>
+
+        <h2 class="mb-0">
+            Providers Management
+        </h2>
+
+    </div>
+
+        <button class="btn btn-primary" (click)="openCreateModal()">
+
+            <i class="bi bi-plus-circle me-2"></i>
+
+            Add Provider
+
+        </button>
+
+    </div>
+
+    <table class="table table-bordered table-hover">
+
+        <thead>
+
+            <tr>
+
+                <th>Name</th>
+
+                <th>Type</th>
+
+                <th>Status</th>
+
+                <th>Created</th>
+
+                <th width="300">
+                    Actions
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr *ngFor="let provider of providers">
+
+                <td>
+                    {{ provider.name }}
+                </td>
+
+                <td>
+                    {{ provider.type }}
+                </td>
+
+                <td>
+
+                    <span class="badge" [ngClass]="
+                        provider.isActive
+                        ? 'bg-success'
+                        : 'bg-danger'
+                    ">
+
+                        {{
+                        provider.isActive
+                        ? 'Active'
+                        : 'Inactive'
+                        }}
+
+                    </span>
+
+                </td>
+
+                <td>
+                    {{ provider.createdAt | date:'dd/MM/yyyy' }}
+                </td>
+
+                <td>
+
+                    <button class="btn btn-info btn-sm me-2" (click)="openViewModal(provider)">
+
+                        View
+
+                    </button>
+
+                    <button [disabled]="!provider.isActive" class="btn btn-warning btn-sm me-2" (click)="openEditModal(provider)">
+
+                        Edit
+
+                    </button>
+
+                    <button [disabled]="!provider.isActive" class="btn btn-success btn-sm me-2"
+                        (click)="testConnection(provider)">
+
+                        Test
+
+                    </button>
+
+                    <button [disabled]="!provider.isActive" class="btn btn-danger btn-sm"
+                        (click)="deleteProvider(provider.id)">
+
+                        Delete
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+</div>
+<app-provider-form *ngIf="showModal" [provider]="selectedProvider" [isEditMode]="isEditMode" [isViewMode]="isViewMode"
+    (close)="closeModal()">
+
+</app-provider-form>

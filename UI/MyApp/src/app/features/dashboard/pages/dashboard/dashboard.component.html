@@ -1,0 +1,183 @@
+<div class="container-fluid">
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h6>
+                        Total Messages
+                    </h6>
+
+                    <h2>
+                        {{ stats.totalMessages }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h6>
+                        Messages Today
+                    </h6>
+
+                    <h2>
+                        {{ stats.messagesToday }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h6>
+                        Sent Messages
+                    </h6>
+
+                    <h2>
+                        {{ stats.sentMessages }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h6>
+                        Failed Messages
+                    </h6>
+
+                    <h2>
+                        {{ stats.failedMessages }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h6>
+                        Delivery Rate
+                    </h6>
+
+                    <h2>
+                        {{ stats.deliveryRate }}%
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h6>
+                        Active Applications
+                    </h6>
+
+                    <h2>
+                        {{ stats.activeApplications }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+
+                    Channel Breakdown
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas
+                        baseChart
+                        [data]="pieChartData"
+                        [type]="'pie'">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+
+                    Messages Over Time
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas
+                        baseChart
+                        [data]="lineChartData"
+                        [type]="'line'">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

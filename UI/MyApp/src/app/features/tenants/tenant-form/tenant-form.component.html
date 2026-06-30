@@ -1,0 +1,180 @@
+<div class="modal fade show d-block">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    {{
+                    isViewMode
+                    ? 'View Tenant'
+                    : isEditMode
+                    ? 'Edit Tenant'
+                    : 'Create Tenant'
+                    }}
+
+                </h5>
+
+                <button class="btn-close" (click)="closeModal()">
+
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form [formGroup]="form">
+
+                    <div class="mb-3">
+
+                        <label>
+                            Tenant Name
+                        </label>
+
+                        <input type="text" [class.is-invalid]="
+            form.get('name')?.invalid &&
+            form.get('name')?.touched
+        " class="form-control" formControlName="name">
+                        <div class="invalid-feedback" *ngIf="
+            form.get('name')?.errors?.['required']
+        ">
+
+                            Tenant name is required.
+
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Domain</label>
+
+                        <input autocomplete="off" type="text" class="form-control" [class.is-invalid]="
+            form.get('domain')?.invalid &&
+            form.get('domain')?.touched
+        " formControlName="domain">
+
+                        <div class="invalid-feedback" *ngIf="
+            form.get('domain')?.errors?.['required']
+        ">
+
+                            Domain is required.
+
+                        </div>
+
+                    </div>
+
+                    <div *ngIf="!isEditMode &&
+                               !isViewMode">
+
+                        <div class="mb-3">
+
+                            <label>
+                                Admin Email
+                            </label>
+
+                            <input autocomplete="off" type="email" class="form-control" [class.is-invalid]="
+            form.get('adminEmail')?.invalid &&
+            form.get('adminEmail')?.touched
+        " formControlName="adminEmail">
+
+                            <div class="invalid-feedback" *ngIf="
+            form.get('adminEmail')?.errors?.['required']
+        ">
+
+                                Admin email is required.
+
+                            </div>
+
+                            <div class="invalid-feedback" *ngIf="
+            form.get('adminEmail')?.errors?.['email']
+        ">
+
+                                Invalid email format.
+
+                            </div>
+
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>
+                                Admin Password
+                            </label>
+
+                            <input autocomplete="off" type="password" class="form-control" [class.is-invalid]="
+            form.get('adminPassword')?.invalid &&
+            form.get('adminPassword')?.touched
+        " formControlName="adminPassword">
+
+                            <div class="invalid-feedback" *ngIf="form.get('adminPassword')?.errors?.['required']">
+
+                                Password is required.
+
+                            </div>
+
+                            <div class="invalid-feedback" *ngIf="
+            form.get('adminPassword')?.errors?.['minlength']
+        ">
+
+                                Password must be at least 6 characters.
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div *ngIf="isEditMode">
+
+                        <div class="form-check">
+
+                            <input class="form-check-input" type="checkbox" formControlName="isActive">
+
+                            <label class="form-check-label">
+
+                                Active
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary" (click)="closeModal()">
+
+                    Close
+
+                </button>
+
+                <button *ngIf="!isViewMode" class="btn btn-warning" (click)="resetForm()">
+
+                    Reset
+
+                </button>
+
+                <button *ngIf="!isViewMode" class="btn btn-primary" (click)="save()">
+
+                    Save
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal-backdrop fade show"></div>

@@ -1,0 +1,89 @@
+<div class="card">
+
+    <div
+        class="card-header
+               d-flex
+               justify-content-between">
+
+        <h5>
+
+            Contact Lists
+
+        </h5>
+
+        <button
+            class="btn btn-primary"
+            (click)="create()">
+
+            Create List
+
+        </button>
+
+    </div>
+
+    <div class="card-body">
+
+        <table
+            class="table table-bordered">
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+
+                    <th>Description</th>
+
+                    <th>Total Contacts</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr
+                    *ngFor="
+                        let item of lists">
+
+                    <td>
+
+                        {{ item.name }}
+
+                    </td>
+
+                    <td>
+
+                        {{ item.description }}
+
+                    </td>
+
+                    <td>
+
+                        {{ item.totalContacts }}
+
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="btn btn-danger btn-sm"
+                            (click)="delete(item.id)">
+
+                            Delete
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

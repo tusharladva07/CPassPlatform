@@ -1,0 +1,6 @@
+@TenantPaasSSystem_HostAddress = http://localhost:5037
+
+GET {{TenantPaasSSystem_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

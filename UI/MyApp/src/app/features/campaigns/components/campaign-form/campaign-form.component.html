@@ -1,0 +1,184 @@
+<div class="card">
+
+  <div class="card-header">
+
+    <h5 class="mb-0">
+
+      Create Campaign
+
+    </h5>
+
+  </div>
+
+  <div class="card-body">
+
+    <form [formGroup]="form">
+
+      <!-- Name -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+
+          Campaign Name
+
+        </label>
+
+        <input
+          class="form-control"
+          formControlName="name">
+
+      </div>
+
+      <!-- Application -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+
+          Application
+
+        </label>
+
+        <select
+          class="form-select"
+          formControlName="applicationId">
+
+          <option
+            [ngValue]="null">
+
+            Select Application
+
+          </option>
+
+          <option
+            *ngFor="let item of applications"
+            [ngValue]="item.id">
+
+            {{ item.name }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- Template -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+
+          Template
+
+        </label>
+
+        <select
+          class="form-select"
+          formControlName="templateId">
+
+          <option
+            [ngValue]="null">
+
+            Select Template
+
+          </option>
+
+          <option
+            *ngFor="let item of templates"
+            [ngValue]="item.id">
+
+            {{ item.name }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- Channel -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+
+          Channel
+
+        </label>
+
+        <select
+          class="form-select"
+          formControlName="channel">
+
+          <option
+            *ngFor="let item of channels"
+            [ngValue]="item.value">
+
+            {{ item.name }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- Contacts -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+
+          Contacts
+
+        </label>
+
+        <select
+          multiple
+          class="form-select"
+          style="height: 250px"
+          (change)="onContactsChanged($event)">
+
+          <option
+            *ngFor="let item of contacts"
+            [value]="item.id">
+
+            {{ item.name }}
+            ({{ item.email }})
+
+          </option>
+
+        </select>
+
+        <small class="text-muted">
+
+          Hold Ctrl to select multiple contacts.
+
+        </small>
+
+      </div>
+
+      <!-- Buttons -->
+
+      <button
+        type="button"
+        class="btn btn-primary me-2"
+        (click)="save()">
+
+        Save
+
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="back()">
+
+        Cancel
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

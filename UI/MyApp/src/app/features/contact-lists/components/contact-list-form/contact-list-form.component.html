@@ -1,0 +1,71 @@
+<div class="card">
+
+    <div class="card-header">
+
+        Create Contact List
+
+    </div>
+
+    <div class="card-body">
+
+        <form
+            [formGroup]="form">
+
+            <div class="mb-3">
+
+                <label>
+
+                    Name
+
+                </label>
+
+                <input
+                    class="form-control"
+                    formControlName="name">
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>
+
+                    Description
+
+                </label>
+
+                <textarea
+                    class="form-control"
+                    formControlName="description">
+                </textarea>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>
+
+                    Import CSV
+                </label>
+
+                <input
+                    type="file"
+                    accept=".csv"
+                    class="form-control"
+                    (change)="onFileChange($event)">
+
+            </div>
+
+            <button
+                class="btn btn-primary"
+                type="button"
+                (click)="save()">
+
+                Save
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

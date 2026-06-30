@@ -1,0 +1,169 @@
+<div class="card">
+
+  <div
+    class="card-header d-flex justify-content-between align-items-center">
+
+    <h5 class="mb-0">
+
+      Contacts
+
+    </h5>
+
+    <button
+      class="btn btn-primary"
+      (click)="create()">
+
+      <i class="bi bi-plus-circle me-1"></i>
+
+      Add Contact
+
+    </button>
+
+  </div>
+
+  <div class="card-body">
+
+    <div class="row mb-3">
+
+      <div class="col-md-4">
+
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search by name, email or phone"
+          [(ngModel)]="searchText"
+          (keyup.enter)="search()">
+
+      </div>
+
+      <div class="col-md-2">
+
+        <button
+          class="btn btn-secondary w-100"
+          (click)="search()">
+
+          Search
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+      <table class="table table-striped">
+
+        <thead>
+
+          <tr>
+
+            <th>Name</th>
+
+            <th>Email</th>
+
+            <th>Phone</th>
+
+            <th>Tags</th>
+
+            <th>Status</th>
+
+            <th width="150">
+
+              Actions
+
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of contacts">
+
+            <td>
+
+              {{ item.name }}
+
+            </td>
+
+            <td>
+
+              {{ item.email }}
+
+            </td>
+
+            <td>
+
+              {{ item.phoneNumber }}
+
+            </td>
+
+            <td>
+
+              {{ item.tags }}
+
+            </td>
+
+            <td>
+
+              <span
+                class="badge"
+                [ngClass]="
+                  item.isActive
+                    ? 'bg-success'
+                    : 'bg-danger'
+                ">
+
+                {{ item.isActive
+                  ? 'Active'
+                  : 'Inactive' }}
+
+              </span>
+
+            </td>
+
+            <td>
+
+              <button
+                class="btn btn-sm btn-warning me-2"
+                (click)="edit(item.id)">
+
+                <i class="bi bi-pencil"></i>
+
+              </button>
+
+              <button
+                class="btn btn-sm btn-danger"
+                (click)="delete(item.id)">
+
+                <i class="bi bi-trash"></i>
+
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="!contacts.length">
+
+            <td
+              colspan="6"
+              class="text-center">
+
+              No contacts found.
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

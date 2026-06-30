@@ -1,0 +1,248 @@
+<div class="container-fluid">
+
+    <div
+        class="d-flex justify-content-between align-items-center mb-4 mt-4">
+
+    <div class="d-flex align-items-center">
+
+        <button
+            class="btn btn-outline-secondary me-3"
+            (click)="goBack()">
+            ← Back
+        </button>
+
+        <h2 class="mb-0">
+            Users Management
+        </h2>
+
+    </div>
+    
+        <button
+            class="btn btn-primary"
+            (click)="openCreateModal()">
+
+            <i class="bi bi-plus-circle me-1"></i>
+            Create User
+
+        </button>
+
+    </div>
+
+
+    <!-- Loading -->
+
+    <div
+        *ngIf="isLoading"
+        class="text-center mt-5">
+
+        <div
+            class="spinner-border text-primary"
+            role="status">
+
+            <span class="visually-hidden">
+                Loading...
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Empty State -->
+
+    <div
+        *ngIf="!isLoading && users.length === 0"
+        class="text-center mt-5">
+
+        <h4>No Users Found</h4>
+
+        <p class="text-muted">
+            Create your first user.
+        </p>
+
+        <button
+            class="btn btn-primary"
+            (click)="openCreateModal()">
+
+            Create User
+
+        </button>
+
+    </div>
+
+
+    <!-- Table -->
+
+    <table
+        *ngIf="!isLoading && users.length > 0"
+        class="table table-hover table-bordered align-middle">
+
+        <thead class="table-light">
+
+            <tr>
+
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Roles</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th width="220">
+                    Actions
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr
+                *ngFor="let user of users">
+
+                <td>
+
+                    {{ user.firstName }}
+                    {{ user.lastName }}
+
+                </td>
+
+                <td>
+
+                    {{ user.email }}
+
+                </td>
+
+                <td>
+
+                    <span
+                        *ngFor="let role of user.roles"
+                        class="badge bg-primary me-1">
+
+                        {{ role }}
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <span
+                        class="badge"
+                        [class.bg-success]="user.isActive"
+                        [class.bg-danger]="!user.isActive">
+
+                        {{
+                            user.isActive
+                                ? 'Active'
+                                : 'Inactive'
+                        }}
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    {{ user.createdAt | date:'dd-MMM-yyyy' }}
+
+                </td>
+
+                <td>
+
+                    <button
+                        class="btn btn-info btn-sm me-2"
+                        (click)="openViewModal(user)">
+
+                        View
+
+                    </button>
+
+                    <button
+                        class="btn btn-warning btn-sm me-2"
+                        (click)="openEditModal(user)">
+
+                        Edit
+
+                    </button>
+
+                    <button
+                        class="btn btn-danger btn-sm"
+                        (click)="deleteUser(user)">
+
+                        Delete
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+<!-- CREATE / EDIT / VIEW MODAL -->
+
+<div
+    *ngIf="showModal"
+    class="modal fade show d-block"
+    style="background-color: rgba(0,0,0,0.5)">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    {{
+                        isViewMode
+                            ? 'User Details'
+                            : isEditMode
+                                ? 'Edit User'
+                                : 'Create User'
+                    }}
+
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    (click)="closeModal()">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <app-user-form
+                    [user]="selectedUser"
+                    [isViewMode]="isViewMode"
+                    (save)="saveUser($event)">
+                </app-user-form>
+
+            </div>
+
+            <div
+                class="modal-footer"
+                *ngIf="isViewMode">
+
+                <button
+                    class="btn btn-secondary"
+                    (click)="closeModal()">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

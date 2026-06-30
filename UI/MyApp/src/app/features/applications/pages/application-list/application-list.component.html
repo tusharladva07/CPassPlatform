@@ -1,0 +1,183 @@
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Applications</h2>
+
+        <button
+            class="btn btn-primary"
+            (click)="openCreateModal()">
+
+            <i class="bi bi-plus-circle me-1"></i>
+            Create Application
+
+        </button>
+
+    </div>
+
+    <!-- Loading -->
+
+    <div
+        *ngIf="isLoading"
+        class="text-center mt-5">
+
+        <div
+            class="spinner-border text-primary"
+            role="status">
+
+            <span class="visually-hidden">
+                Loading...
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- Empty State -->
+
+    <div
+        *ngIf="!isLoading && applications.length === 0"
+        class="text-center mt-5">
+
+        <h4>No Applications Found</h4>
+
+        <p class="text-muted">
+            Create your first application.
+        </p>
+
+        <button
+            class="btn btn-primary"
+            (click)="openCreateModal()">
+
+            Create Application
+
+        </button>
+
+    </div>
+
+    <!-- Table -->
+
+    <table
+        *ngIf="!isLoading && applications.length > 0"
+        class="table table-hover table-bordered align-middle">
+
+        <thead class="table-light">
+
+            <tr>
+
+                <th>Name</th>
+                <th>Slug</th>
+                <th>Created</th>
+                <th width="260">
+                    Actions
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr
+                *ngFor="let application of applications">
+
+                <td>
+                    {{ application.name }}
+                </td>
+
+                <td>
+                    {{ application.slug || '-' }}
+                </td>
+
+                <td>
+                    {{ application.createdAt | date:'dd-MMM-yyyy' }}
+                </td>
+
+                <td>
+  <button
+        class="btn btn-sm btn-info me-2"
+        (click)="openViewModal(application)">
+
+        View
+
+    </button>
+                    <button
+                        class="btn btn-sm btn-warning me-2"
+                        (click)="openEditModal(application)">
+
+                        Edit
+
+                    </button>
+<button
+    class="btn btn-sm btn-success me-2"
+    [routerLink]="[
+        '/applications',
+        application.id,
+        'api-keys'
+    ]">
+
+    API Keys
+
+</button>
+                    <button
+                        class="btn btn-sm btn-danger"
+                        (click)="deleteApplication(application)">
+
+                        Delete
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+
+<div
+    *ngIf="showModal"
+    class="modal fade show d-block"
+    style="background-color: rgba(0,0,0,0.5);">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">{{
+        isViewMode
+            ? 'Application Details'
+            : isEditMode
+                ? 'Edit Application'
+                : 'Create Application'
+    }}</h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    (click)="closeModal()">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <app-application-form
+                    [application]="selectedApplication"
+                        [isViewMode]="isViewMode"
+                    (save)="saveApplication($event)">
+                </app-application-form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

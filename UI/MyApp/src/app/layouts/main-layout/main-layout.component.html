@@ -1,0 +1,40 @@
+<app-global-loader></app-global-loader>
+<div class="d-flex">
+
+    <!-- Sidebar -->
+    <div class="bg-dark text-white p-3" style="width:250px; min-height:100vh">
+
+        <h4>Tenant PaaS System</h4>
+
+        <hr>
+
+<ul class="nav flex-column">
+
+    <li
+        class="nav-item"
+        *ngFor="let item of visibleMenuItems">
+
+        <a class="nav-link text-white"
+            [routerLink]="item.route">
+            <i [class]="item.icon"></i>
+            {{ item.title }}</a>
+
+    </li>
+
+</ul>
+
+        <hr>
+
+        <button class="btn btn-danger w-100" (click)="logout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+<div class="flex-grow-1 p-4">
+    <router-outlet></router-outlet>
+</div>
+
+</div>
