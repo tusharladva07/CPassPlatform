@@ -21,6 +21,7 @@
         public DateTime CreatedAt { get; set; }
 
         public DateTime? UpdatedAt { get; set; }
+        public ICollection<Campaign> Campaign { get; set; }
         public ICollection<ApplicationProvider>ApplicationProviders { get; set; }= new List<ApplicationProvider>();
     }
 }

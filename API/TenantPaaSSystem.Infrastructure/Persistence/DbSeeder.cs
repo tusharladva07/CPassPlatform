@@ -39,6 +39,8 @@ namespace TenantPaaSSystem.Infrastructure.Persistence
             // Create User
             var user = new Users
             {
+                FirstName = "Admin",
+                LastName = "tenant",
                 Tenant = tenant,
                 Email = "admin@demo.com",
                 PasswordHash =

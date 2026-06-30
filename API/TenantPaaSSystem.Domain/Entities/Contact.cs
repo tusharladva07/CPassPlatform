@@ -28,5 +28,6 @@
         public DateTime? UpdatedAt { get; set; }
 
         public ICollection<ContactListMember>ContactLists { get; set; }= new List<ContactListMember>();
+        public ICollection<CampaignContact> CampaignContacts { get; set; }= new List<CampaignContact>();
     }
 }
